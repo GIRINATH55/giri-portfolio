@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Girinath S — Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0F1A;
+    --bg-panel: #121826;
+    --ink: #E7ECF7;
+    --ink-soft: #8C99B8;
+    --line: #232C42;
+    --accent-purple: #A78BFA;
+    --accent-purple-soft: #241B3D;
+    --accent-teal: #2DD4BF;
+    --accent-teal-soft: #0F2C29;
+    --accent-amber: #F5A623;
+    --accent-amber-soft: #362410;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --radius: 3px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(680px 420px at 12% 0%, rgba(167,139,250,0.16), transparent 60%),
+      radial-gradient(620px 400px at 90% 15%, rgba(45,212,191,0.14), transparent 60%),
+      radial-gradient(circle, var(--line) 1px, transparent 1px) 0 0/26px 26px,
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+  }
+
+  a{ color: var(--accent-purple); }
+  :focus-visible{ outline: 2px solid var(--accent-purple); outline-offset: 3px; }
+
+  .wrap{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  .topbar{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(11,15,26,0.82);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width: 920px; margin:0 auto; padding: 14px 24px;
+    display:flex; align-items:center; justify-content: space-between;
+  }
+  .brand{
+    font-family: var(--mono); font-weight:700; font-size:14px;
+    letter-spacing: 0.02em;
+  }
+  .brand .dot{ color: var(--accent-teal); }
+  .navlinks{ display:flex; gap: 22px; list-style:none; margin:0; padding:0; }
+  .navlinks a{
+    font-family: var(--mono); font-size: 12.5px; text-decoration:none;
+    color: var(--ink-soft); text-transform: lowercase; letter-spacing:0.03em;
+  }
+  .navlinks a:hover{ color: var(--accent-purple); }
+  @media (max-width: 640px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  .hero{ padding: 72px 0 40px; }
+  .hero-grid{
+    display:grid; grid-template-columns: 220px 1fr; gap: 32px; align-items:center;
+  }
+  .profile-photo{
+    width: 220px; height: 220px; border-radius: 12px; overflow:hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 50px -20px rgba(18,32,58,0.45);
+  }
+  .profile-photo img{ width:100%; height:100%; object-fit: cover; display:block; }
+  @media (max-width: 720px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .profile-photo{ width: 140px; height: 140px; margin: 0 auto; }
+  }
+  .terminal{
+    background: var(--ink);
+    border-radius: 8px;
+    box-shadow: 0 20px 50px -20px rgba(18,32,58,0.45);
+    overflow:hidden;
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px;
+    padding: 10px 14px; background: #0B1526;
+  }
+  .terminal-dot{ width:10px; height:10px; border-radius:50%; }
+  .terminal-dot.r{ background:#E5645A; }
+  .terminal-dot.y{ background:#E5B84B; }
+  .terminal-dot.g{ background:#3FB876; }
+  .terminal-title{
+    margin-left: 8px; font-family: var(--mono); font-size:11.5px; color:#8FA0C0;
+  }
+  .terminal-body{
+    padding: 28px 26px 32px;
+    font-family: var(--mono); color: #000000; font-size: 14px;
+  }
+  .terminal-body .prompt{ color:#000000; }
+  .terminal-body .path{ color:#000000; }
+  .terminal-line{ margin: 0 0 6px; }
+  .tname{
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800; color: #000000; margin: 14px 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .trole{ color:#000000; font-size: 14.5px; margin: 0 0 18px; }
+  .caret{
+    display:inline-block; width:9px; height:18px; background:#7FD9A4;
+    vertical-align:middle; margin-left:2px;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap: 10px 18px; margin-top: 18px;
+    padding-top: 16px; border-top: 1px dashed #2A3A5C;
+  }
+  .contact-row a{
+    color:#000000; text-decoration:none; font-size: 13px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .contact-row a:hover{ color:#fff; }
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{ padding: 56px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  .sec-head{ display:flex; align-items:baseline; gap:12px; margin-bottom: 26px; }
+  .sec-tag{
+    font-family: var(--mono); font-size: 11.5px; color: var(--accent-teal);
+    background: var(--accent-teal-soft); padding: 3px 8px; border-radius: 3px;
+    font-weight:600; letter-spacing:0.03em;
+  }
+  .sec-title{ font-size: 22px; font-weight: 700; margin:0; }
+  .sec-intro{ color: var(--ink-soft); max-width: 640px; margin: 0 0 26px; font-size: 15px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1fr; gap: 20px; }
+  .about-text p{ margin: 0 0 14px; color: var(--ink); font-size: 15.5px; }
+  .about-text p:last-child{ margin-bottom:0; }
+
+  /* ---------- SCHEMA (SKILLS) ---------- */
+  .schema{
+    background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .schema-title{
+    font-family: var(--mono); font-size: 12.5px; font-weight:700;
+    padding: 10px 16px; background: #0B1526; color: #fff;
+    display:flex; justify-content: space-between;
+  }
+  .schema-title span.type{ color:#8FA0C0; font-weight:400; }
+  .schema-row{
+    display:grid; grid-template-columns: 160px 1fr; gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .schema-row:first-of-type{ border-top:none; }
+  .schema-key{
+    font-family: var(--mono); font-size: 12.5px; font-weight:600;
+    padding: 12px 16px; color: var(--accent-purple);
+    background: var(--accent-purple-soft);
+    border-right: 1px solid var(--line);
+  }
+  .schema-val{ padding: 12px 16px; font-size: 14px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:7px; }
+  .chip{
+    font-family: var(--mono); font-size: 12px; padding: 3px 9px;
+    border: 1px solid var(--line); border-radius: 20px; color: var(--ink-soft);
+    background: #1A2236;
+  }
+  @media (max-width: 560px){
+    .schema-row{ grid-template-columns: 1fr; }
+    .schema-key{ border-right:none; border-bottom: 1px solid var(--line); }
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .builds{ display:grid; grid-template-columns: 1fr; gap: 16px; }
+  .build-card{
+    background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .build-card:hover{ border-color: var(--accent-purple); transform: translateY(-2px); }
+  .build-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .build-name{ font-size: 17px; font-weight:700; margin:0; }
+  .status{
+    font-family: var(--mono); font-size: 10.5px; font-weight:700; letter-spacing:0.04em;
+    padding: 3px 9px; border-radius: 20px;
+  }
+  .status.live{ background: var(--accent-teal-soft); color: var(--accent-teal); }
+  .status.internal{ background: var(--accent-amber-soft); color: var(--accent-amber); }
+  .build-desc{ color: var(--ink-soft); font-size: 14.5px; margin: 10px 0 14px; }
+  .build-foot{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  .build-link{ font-family: var(--mono); font-size: 12.5px; text-decoration:none; }
+  .build-link:hover{ text-decoration:underline; }
+
+  /* ---------- LOG (EDUCATION + EXPERIENCE) ---------- */
+  .log{ position:relative; padding-left: 26px; }
+  .log::before{
+    content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background: var(--line);
+  }
+  .log-entry{ position:relative; padding-bottom: 26px; }
+  .log-entry:last-child{ padding-bottom:0; }
+  .log-dot{
+    position:absolute; left:-26px; top:4px; width:14px; height:14px; border-radius:50%;
+    background: var(--bg-panel); border: 2px solid var(--accent-purple);
+  }
+  .log-hash{ font-family: var(--mono); font-size: 11.5px; color: var(--accent-teal); }
+  .log-row{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .log-kind{
+    font-family: var(--mono); font-size: 10.5px; font-weight:700; text-transform: uppercase;
+    color: var(--accent-purple);
+  }
+  .log-when{ font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); margin-left:auto; }
+  .log-title{ font-size: 15.5px; font-weight:700; margin: 4px 0 3px; }
+  .log-where{ font-size: 13.5px; color: var(--ink-soft); margin:0 0 6px; }
+  .log-note{ font-size: 13.5px; color: var(--ink-soft); margin:0; }
+
+  /* ---------- CERTS ---------- */
+  .certs{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 12px; }
+  .cert{
+    background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 16px; display:flex; gap: 10px; align-items:flex-start; font-size: 13.5px;
+  }
+  .cert-check{
+    font-family: var(--mono); color: var(--accent-teal); font-weight:700; flex-shrink:0;
+  }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  .contact-panel{
+    background: #0B1526; border-radius: 8px; padding: 40px 32px; color: #fff;
+    text-align:center;
+  }
+  .contact-panel h2{ margin: 0 0 8px; font-size: 24px; }
+  .contact-panel p{ color: #B9C8E4; margin: 0 0 22px; font-size: 14.5px; }
+  .cta-row{ display:flex; gap: 12px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    font-family: var(--mono); font-size: 13px; font-weight:600; text-decoration:none;
+    padding: 11px 20px; border-radius: 4px; display:inline-block;
+  }
+  .btn-primary{ background: var(--accent-teal); color: #052E2D; }
+  .btn-primary:hover{ background: #12938F; }
+  .btn-ghost{ border: 1px solid #2A3A5C; color: #DCE6F5; }
+  .btn-ghost:hover{ border-color: #8FA0C0; }
+
+  footer{ text-align:center; padding: 26px 0 40px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); }
+
+  .reveal{ opacity:0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">girinath<span class="dot">.</span>s</div>
+    <ul class="navlinks">
+      <li><a href="#about">about</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#log">log</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div class="profile-photo">
+        <img src="profile.png" alt="Girinath S">
+      </div>
+      <div class="terminal">
+      <div class="terminal-bar">
+        <span class="terminal-dot r"></span>
+        <span class="terminal-dot y"></span>
+        <span class="terminal-dot g"></span>
+        <span class="terminal-title">girinath@portfolio: ~</span>
+      </div>
+      <div class="terminal-body">
+        <p class="terminal-line"><span class="prompt">$</span> whoami</p>
+        <h1 class="tname" id="typedName"></h1>
+        <p class="trole" id="typedRole"></p>
+        <p class="terminal-line"><span class="prompt">$</span> cat status.txt</p>
+        <p class="terminal-line" style="color:#000000;">MCA student (2025–2027) · building full-stack apps with ASP.NET Core &amp; SQL Server · open to internships and junior developer roles</p>
+        <div class="contact-row">
+          <a href="mailto:girinath162@gmail.com">✉ girinath162@gmail.com</a>
+          <a href="tel:+919025782249">☎ +91 90257 82249</a>
+          <a href="https://linkedin.com/in/girinath-s" target="_blank" rel="noopener">in/girinath-s</a>
+          <a href="#" style="cursor:default;">📍 Salem, Tamil Nadu</a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head reveal">
+      <span class="sec-tag">01 · about</span>
+      <h2 class="sec-title">Summary</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I'm a Computer Science graduate currently pursuing my Master of Computer Applications at Muthayammal Engineering College. Most of my hands-on experience comes from two short internships at Raj Software Solution, where I built and shipped complete web applications rather than isolated exercises — front end to database, start to finish.</p>
+        <p>My stack centers on the Microsoft web ecosystem: C# and ASP.NET Core Web API on the back end, SQL Server for data, and HTML/CSS/Bootstrap/JavaScript on the front end. I'm early in my career and looking for a role where I can keep building real features and keep learning fast.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head reveal">
+      <span class="sec-tag">02 · skills</span>
+      <h2 class="sec-title">Stack schema</h2>
+    </div>
+    <div class="schema reveal">
+      <div class="schema-title">SELECT * FROM <span style="margin-left:4px;">skills</span> <span class="type">-- 3 rows</span></div>
+      <div class="schema-row">
+        <div class="schema-key">languages</div>
+        <div class="schema-val">
+          <div class="chip-row">
+            <span class="chip">C</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">C#</span><span class="chip">JavaScript</span>
+          </div>
+        </div>
+      </div>
+      <div class="schema-row">
+        <div class="schema-key">web</div>
+        <div class="schema-val">
+          <div class="chip-row">
+            <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Bootstrap</span><span class="chip">ASP.NET Core Web API</span>
+          </div>
+        </div>
+      </div>
+      <div class="schema-row">
+        <div class="schema-key">databases</div>
+        <div class="schema-val">
+          <div class="chip-row">
+            <span class="chip">MySQL</span><span class="chip">SQL Server (SSMS)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head reveal">
+      <span class="sec-tag">03 · projects</span>
+      <h2 class="sec-title">Builds</h2>
+    </div>
+    <p class="sec-intro reveal">Two projects shipped during internships at Raj Software Solution, covering both ends of the stack.</p>
+    <div class="builds reveal">
+
+      <div class="build-card">
+        <div class="build-head">
+          <h3 class="build-name">Tech Blaze Hub</h3>
+          <span class="status internal">FULL-STACK</span>
+        </div>
+        <p class="build-desc">A complete full-stack web application built during a 15-day Full Stack Development internship — front end through to a SQL Server-backed API.</p>
+        <div class="chip-row" style="margin-bottom:12px;">
+          <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span><span class="chip">C#</span><span class="chip">ASP.NET Core Web API</span><span class="chip">SQL Server</span>
+        </div>
+        <div class="build-foot">
+          <span class="log-note">Raj Software Solution · 2025</span>
+        </div>
+      </div>
+
+      <div class="build-card">
+        <div class="build-head">
+          <h3 class="build-name">Tea House</h3>
+          <span class="status live">LIVE</span>
+        </div>
+        <p class="build-desc">Responsive front-end site designed and built for a tea house business during a Web Design internship.</p>
+        <div class="chip-row" style="margin-bottom:12px;">
+          <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span>
+        </div>
+        <div class="build-foot">
+          <a class="build-link" href="https://rajsoftwaresolution.in/Muthayammal/batch1/RAJPROJECT/navigation.html" target="_blank" rel="noopener">view live →</a>
+          <span class="log-note">Raj Software Solution · 2024</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="log">
+    <div class="sec-head reveal">
+      <span class="sec-tag">04 · log</span>
+      <h2 class="sec-title">Commit history</h2>
+    </div>
+    <p class="sec-intro reveal">Education and internships, in the order they happened.</p>
+    <div class="log reveal">
+
+      <div class="log-entry">
+        <span class="log-dot"></span>
+        <div class="log-row">
+          <span class="log-kind">education</span>
+          <span class="log-hash">#c7f2a1</span>
+          <span class="log-when">2019 – 2020</span>
+        </div>
+        <p class="log-title">SSLC completed</p>
+        <p class="log-where">St. Mary's Higher Secondary School, Salem</p>
+      </div>
+
+      <div class="log-entry">
+        <span class="log-dot"></span>
+        <div class="log-row">
+          <span class="log-kind">education</span>
+          <span class="log-hash">#8e40d5</span>
+          <span class="log-when">2021 – 2022</span>
+        </div>
+        <p class="log-title">HSC completed</p>
+        <p class="log-where">St. Mary's Higher Secondary School, Salem</p>
+      </div>
+
+      <div class="log-entry">
+        <span class="log-dot"></span>
+        <div class="log-row">
+          <span class="log-kind">education</span>
+          <span class="log-hash">#2b91ff</span>
+          <span class="log-when">2022 – 2025</span>
+        </div>
+        <p class="log-title">B.Sc. Computer Science — 66%</p>
+        <p class="log-where">Muthayammal College of Arts and Science (Autonomous), Rasipuram</p>
+      </div>
+
+      <div class="log-entry">
+        <span class="log-dot"></span>
+        <div class="log-row">
+          <span class="log-kind">internship</span>
+          <span class="log-hash">#5a1c9e</span>
+          <span class="log-when">2024 · 15 days</span>
+        </div>
+        <p class="log-title">Web Design Intern</p>
+        <p class="log-where">Raj Software Solution</p>
+        <p class="log-note">Designed and built the "Tea House" website.</p>
+      </div>
+
+      <div class="log-entry">
+        <span class="log-dot"></span>
+        <div class="log-row">
+          <span class="log-kind">internship</span>
+          <span class="log-hash">#f03d7b</span>
+          <span class="log-when">2025 · 15 days</span>
+        </div>
+        <p class="log-title">Full Stack Development Intern</p>
+        <p class="log-where">Raj Software Solution</p>
+        <p class="log-note">Built "Tech Blaze Hub" end to end, front end through database.</p>
+      </div>
+
+      <div class="log-entry">
+        <span class="log-dot"></span>
+        <div class="log-row">
+          <span class="log-kind">education</span>
+          <span class="log-hash">#a67e02</span>
+          <span class="log-when">2025 – 2027 · in progress</span>
+        </div>
+        <p class="log-title">MCA — Master of Computer Applications</p>
+        <p class="log-where">Muthayammal Engineering College (Autonomous), Rasipuram</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="sec-head reveal">
+      <span class="sec-tag">05 · certs</span>
+      <h2 class="sec-title">Certifications &amp; achievements</h2>
+    </div>
+    <div class="certs reveal">
+      <div class="cert"><span class="cert-check">✓</span> Full Stack Development Internship Certificate — Raj Software Solution, 2025</div>
+      <div class="cert"><span class="cert-check">✓</span> Web Designing Internship Certificate — Raj Software Solution, 2024</div>
+      <div class="cert"><span class="cert-check">✓</span> Prompt Engineering — Certificate of Completion, ATS Accent Techno Soft, 2024</div>
+      <div class="cert"><span class="cert-check">✓</span> Introduction to Artificial Intelligence — Participation Certificate, 2024</div>
+      <div class="cert"><span class="cert-check">✓</span> Smartphone Service Certificate, New Technology</div>
+      <div class="cert"><span class="cert-check">✓</span> NSS Volunteer — Medical Camp, Sri Ramachandra Hospital</div>
+      <div class="cert"><span class="cert-check">✓</span> NSS Camp 2024 — Community Cleaning Drive, Arasampalayam Village (Certified by Periyar University)</div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom:none;">
+    <div class="contact-panel reveal">
+      <h2>Let's build something</h2>
+      <p>Open to internships and junior full-stack roles. Reach out any time.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:girinath162@gmail.com">✉ Email me</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/girinath-s" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn btn-ghost" href="tel:+919025782249">Call</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>built by girinath s · salem, tamil nadu · last updated 2026</footer>
+
+<script>
+  // Typing effect for name + role
+  function typeInto(el, text, speed, done){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      el.textContent = text;
+      if (done) done();
+      return;
+    }
+    let i = 0;
+    el.textContent = '';
+    const timer = setInterval(() => {
+      el.textContent = text.slice(0, i+1);
+      i++;
+      if (i >= text.length){
+        clearInterval(timer);
+        if (done) done();
+      }
+    }, speed);
+  }
+
+  const nameEl = document.getElementById('typedName');
+  const roleEl = document.getElementById('typedRole');
+  typeInto(nameEl, 'Girinath S', 70, () => {
+    const caret = document.createElement('span');
+    caret.className = 'caret';
+    nameEl.after(caret);
+    typeInto(roleEl, '> Full-Stack Developer · ASP.NET Core & SQL Server', 28);
+  });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
